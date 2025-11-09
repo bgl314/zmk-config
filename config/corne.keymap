@@ -13,8 +13,8 @@
 
 #include "../zmk-nodefree-config/helper.h"
 #include "../zmk-nodefree-config/keypos_def/keypos_42keys.h"  
-#include "../private/passwords.h"
 
+#include "../private/passwords.h"
 
 
 #define COLEMAK   0
@@ -28,6 +28,7 @@
 #define PWD 8
 
 #define QUICK_TAP_MS 175
+
 
 
 &mt {
@@ -126,7 +127,7 @@ ZMK_COMBO(dquot,  &kp RS(SQT), RM4 RT4,     COLEMAK   , COMBO_TERM_SLOW)
 //ZMK_COMBO(scln_ent,  &scln_ret, RM4 RB4,     COLEMAK   , COMBO_TERM_SLOW)
 ZMK_COMBO(nav_ret2,  &kp RET, RH0 RM4,    COLEMAK  NUMBERS  NAV  GAMES, COMBO_TERM_SLOW)
 ZMK_COMBO(bkspc_ret,  &kp RET, LH0 LM4,    COLEMAK   GAMES GM_QWE, COMBO_TERM_SLOW)
-ZMK_COMBO(rh_adj,  &mo ADJUST, RH0 RH1,    COLEMAK   GAMES GM_QWE NAV, COMBO_TERM_FAST)
+//ZMK_COMBO(rh_adj,  &mo ADJUST, RH0 RH1,    COLEMAK   GAMES GM_QWE NAV, COMBO_TERM_FAST)
 ZMK_COMBO(games_num,  &mo NUMBERS, LH0 LH1,    GAMES GM_QWE, COMBO_TERM_FAST)
 ZMK_COMBO(lh_del,  &kp DEL, LH0 LH1,    COLEMAK  NAV  GAMES GM_QWE, COMBO_TERM_FAST)
 ZMK_COMBO(cw_trigger,  &caps_word, RH1 RM1,    COLEMAK   , COMBO_TERM_FAST)
@@ -214,6 +215,31 @@ ZMK_COMBO(bt_clear,  &bt BT_CLR, RT0 RT1 RT2,    ADJUST, COMBO_TERM_FAST)
     };
 
     macros {
+        // Passwords defined in private/passwords.h
+        
+        pwd_d: pwd_d {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap pwd_keys_d>;
+        };
+
+        pwd_s: pwd_s {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap pwd_keys_s>;
+        };
+
+        pwd_n: pwd_n {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap pwd_keys_n>;
+        };
+
+        pwd_l: pwd_l {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap pwd_keys_l>;
+        };
         
         dbl_paren: dbl_paren {
             
@@ -270,7 +296,7 @@ label= "CMAK"                                                  ;
     &trans &kp Q     &kp W     &kp F     &kp P     &kp G                &kp J     &kp L     &kp U     &kp Y     &kp SQT   &trans   
     &trans &kp A &hml LALT  R   &hml LCTL S  &hml LSHFT T    &kp D       &kp H      &hml RSHFT N  &hml RCTL E   &hml RALT I  &kp O   &trans   
     &trans &z_ret     &kp X     &kp C     &kp V     &kp B                &kp K     &kp M   &kp COMMA  &kp DOT  &kp FSLH  &trans 
-                         &mo ADJUST   &lt NUMBERS TAB   &hhm LCTRL BKSP      &tm NAV SPC  &sk RSHFT  &mo MOUSEKEYS 
+                         &lt ADJUST ESC   &lt NUMBERS TAB   &hhm LCTRL BKSP      &tm NAV SPC  &sk RSHFT  &mo MOUSEKEYS 
                         >;
                 };
 
@@ -343,8 +369,8 @@ label= "squeak!"                                                 ;
 // └───────────────────────────────────────────────────────────┘
  bindings = <
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
- &trans   &kp PG_UP &trans  &mmv MOVE_UP     &trans  &trans               &trans   &trans   &trans  &trans  &trans   &trans 
- &trans &kp PG_DN  &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &trans   &trans   &mkp  LCLK   &mkp  MCLK &mkp  RCLK  &kp ESC  &trans 
+&trans   &mmv SCRL_UP &mmv SCRL_LEFT  &mmv MOVE_UP     &mmv SCRL_RIGHT  &trans               &trans   &trans   &trans  &trans  &trans   &trans 
+ &trans &mmv SCRL_DOWN  &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &trans   &trans   &mkp  LCLK   &mkp  MCLK &mkp  RCLK  &kp ESC  &trans 
  &trans    &trans   &trans   &trans  &trans  &trans                     &trans   &trans   &trans  &trans  &trans   &trans 
                             &kp LALT   &kp LSHFT   &kp LCTRL            &trans   &trans   &trans 
                         >;
@@ -385,7 +411,7 @@ label= "PWD"                                                ;
 // └───────────────────────────────────────────────────────────┘
  bindings = <
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-&trans &trans   &trans   &trans  &trans     &pwd_g                     &trans     &pwd_l    &trans     &trans     &trans &trans 
+&trans &trans   &trans   &trans  &trans     &trans                     &trans     &pwd_l    &trans     &trans     &trans &trans 
 &trans   &trans   &trans &pwd_s     &trans  &pwd_d                      &trans    &pwd_n     &trans     &trans     &trans &trans 
 &trans   &trans   &trans   &trans   &trans     &trans                     &trans     &trans     &trans &trans   &trans &trans 
                             &trans   &trans   &trans                 &trans   &trans &trans                         
