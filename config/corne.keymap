@@ -313,7 +313,7 @@ label= "GAMES"                                                  ;
 &trans &trans   &trans   &trans    &trans    &trans                    &trans     &trans     &trans     &trans     &trans &trans 
 &trans &kp A   &kp R    &kp S       &kp T    &kp D                      &trans    &trans     &trans     &trans     &trans &trans 
 &trans &kp Z   &trans  &trans     &trans     &trans                     &trans     &trans     &trans &trans   &trans &trans 
-                           &kp TAB  &mo GM_ALT     &kp SPACE                 &trans   &trans &trans    
+                           &kp TAB  &mo GM_ALT     &kp SPACE                 &trans   &trans  &lt ADJUST ESC    
                         >;
                 };
 // ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
@@ -328,7 +328,7 @@ label= "GM_QWE"                                                  ;
 &trans &kp Q   &kp W   &kp E    &kp R    &kp T                    &kp Y     &kp U     &kp I     &kp O     &kp P &trans 
 &trans &kp A   &kp S   &kp D    &kp F    &kp G                      &kp H &kp  J &kp  K  &kp  L  &kp  SEMI &trans 
 &trans &kp Z   &kp X  &kp C     &kp V     &kp B                     &kp N     &kp M     &kp COMMA &kp FSLH   &kp FSLH &trans 
-                          &kp TAB   &mo GM_ALT      &kp SPACE                 &trans   &trans &trans    
+                          &kp TAB   &mo GM_ALT      &kp SPACE                 &trans   &trans  &lt ADJUST ESC    
                         >;
                 };
 // ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
