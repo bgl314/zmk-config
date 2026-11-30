@@ -2,7 +2,7 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-      name: bgl314
+    - name: bgl314
       url-base: https://github.com/bgl314
   projects:
     - name: zmk
