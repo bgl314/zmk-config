@@ -51,11 +51,11 @@ static void draw_top(lv_obj_t *widget, const struct status_state *state) {
     lv_draw_label_dsc_t label_dsc;
     init_label_dsc(&label_dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_RIGHT);
     lv_draw_label_dsc_t label_bt_dsc;
-    init_label_dsc(&label_bt_dsc, LVGL_FOREGROUND, &lv_font_montserrat_12, LV_TEXT_ALIGN_CENTER);
+    init_label_dsc(&label_bt_dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
     lv_draw_label_dsc_t label_bt_inv_dsc;
-    init_label_dsc(&label_bt_inv_dsc, LVGL_BACKGROUND, &lv_font_montserrat_12, LV_TEXT_ALIGN_CENTER);
+    init_label_dsc(&label_bt_inv_dsc, LVGL_BACKGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
     lv_draw_label_dsc_t label_layer_dsc;
-    init_label_dsc(&label_layer_dsc, LVGL_FOREGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
+    init_label_dsc(&label_layer_dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
     lv_draw_rect_dsc_t rect_black_dsc;
     init_rect_dsc(&rect_black_dsc, LVGL_BACKGROUND);
     lv_draw_rect_dsc_t rect_white_dsc;
@@ -108,10 +108,13 @@ static void draw_top(lv_obj_t *widget, const struct status_state *state) {
 
     // 3. Layer name (Y = 44..62)
     uint8_t layer = state->layer_index < LAYER_MAP_COUNT ? state->layer_index : 0;
-    const char *layer_text = (state->layer_label && strlen(state->layer_label) > 0)
+    const char *layer_text = (state->layer_label != NULL && state->layer_label[0] != '\0')
                                ? state->layer_label
                                : layer_abbrev[layer];
-    canvas_draw_text(canvas, 0, 44, CANVAS_SIZE, &label_layer_dsc, layer_text);
+
+    if (layer_text != NULL) {
+        canvas_draw_text(canvas, 0, 44, CANVAS_SIZE, &label_layer_dsc, layer_text);
+    }
 
     // Rotate canvas
     rotate_canvas(canvas);
@@ -132,16 +135,19 @@ static void draw_bottom(lv_obj_t *widget, const struct status_state *state) {
 
     lv_draw_image_dsc_t img_dsc;
     lv_draw_image_dsc_init(&img_dsc);
-    img_dsc.src = &layer_imgs[layer][side];
+    img_dsc.src = layer_imgs[layer][side];
 
-    lv_area_t coords = {
-        .x1 = 1,
-        .y1 = 0,
-        .x2 = 1 + LAYER_MAP_W - 1,
-        .y2 = 0 + LAYER_MAP_H - 1,
-    };
+    if (img_dsc.src != NULL) {
+        lv_area_t coords = {
+            .x1 = 1,
+            .y1 = 0,
+            .x2 = 1 + LAYER_MAP_W - 1,
+            .y2 = 0 + LAYER_MAP_H - 1,
+        };
 
-    lv_draw_image(&draw_layer, &img_dsc, &coords);
+        lv_draw_image(&draw_layer, &img_dsc, &coords);
+    }
+
     lv_canvas_finish_layer(canvas, &draw_layer);
 
     // Rotate canvas
@@ -264,6 +270,8 @@ ZMK_SUBSCRIPTION(widget_layer_status, zmk_layer_state_changed);
 int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     widget->obj = lv_obj_create(parent);
     lv_obj_set_size(widget->obj, 160, 68);
+    lv_obj_set_style_bg_color(widget->obj, LVGL_BACKGROUND, LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(widget->obj, LV_OPA_COVER, LV_PART_MAIN);
 
     // Child 0: Top 68x68 (X = 92..160)
     lv_obj_t *top = lv_canvas_create(widget->obj);

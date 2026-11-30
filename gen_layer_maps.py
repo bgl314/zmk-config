@@ -385,16 +385,17 @@ def c_array(name, data, stride):
     return f"static const uint8_t {name}[] = {{\n" + "\n".join(lines) + "\n};\n"
 
 LVGL_PALETTE_PREFIX = bytes([
-    0x00, 0x00, 0x00, 0xff,  # Color 0 (0 bits = background)
-    0xff, 0xff, 0xff, 0xff,  # Color 1 (1 bits = ink)
+    0xff, 0xff, 0xff, 0xff,  # Color 0 (0 bits = background)
+    0x00, 0x00, 0x00, 0xff,  # Color 1 (1 bits = ink)
 ])
 
 def lvgl_img_c_block(name: str, packed: bytes, w: int, h: int, stride: int) -> str:
     data = LVGL_PALETTE_PREFIX + packed
+    palette_str = ", ".join(f"0x{b:02x}" for b in LVGL_PALETTE_PREFIX) + ","
     lines = [
         f"static const uint8_t {name}_data[] = {{",
         "    /* 8-byte LVGL 1-bit palette */",
-        "    0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff,",
+        f"    {palette_str}",
     ]
     for r in range(h):
         row = packed[r * stride : (r + 1) * stride]
@@ -433,7 +434,7 @@ def emit_header(layers, left, right):
         o.append(lvgl_img_c_block(f"layer_map_l_{i}", left[i].pack(), w, h, stride))
         o.append(lvgl_img_c_block(f"layer_map_r_{i}", right[i].pack(), w, h, stride))
 
-    o.append("static const lv_img_dsc_t *const layer_imgs[LAYER_MAP_COUNT] = {")
+    o.append("static const lv_img_dsc_t *const layer_imgs[LAYER_MAP_COUNT][2] = {")
     o += [f"    {{ &layer_map_l_{i}, &layer_map_r_{i} }}," for i in range(n)] + ["};", ""]
 
     o.append("static const char *const layer_abbrev[LAYER_MAP_COUNT] = {")
