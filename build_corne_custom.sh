@@ -4,7 +4,7 @@
 ./build_view.sh
 
 cd ../zmk/app
-west build -p -d /workspaces/zmk_build/corne_right  -b nice_nano//zmk -- -DZMK_CONFIG="/workspaces/zmk-config/config" -DSHIELD="corne_right nice_view_adapter nice_view_custom" -Wno-dev -DZMK_EXTRA_MODULES="/workspaces/zmk-config"
+west build -p -d /workspaces/zmk_build/corne_right  -b nice_nano//zmk -- -DZMK_CONFIG="/workspaces/zmk-config/config" -DSHIELD="corne_right nice_view_adapter nice_view" -Wno-dev -DZMK_EXTRA_MODULES="/workspaces/zmk-config"
 west build -p -d /workspaces/zmk_build/corne_left   -b nice_nano//zmk -- -DZMK_CONFIG="/workspaces/zmk-config/config" -DSHIELD="corne_left nice_view_adapter nice_view_custom" -Wno-dev -DZMK_EXTRA_MODULES="/workspaces/zmk-config" 
 # Copy the firmware files to the shared folder
 mkdir -p /workspaces/zmk_builds/corne_right

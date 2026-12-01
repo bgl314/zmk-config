@@ -122,35 +122,33 @@ static void draw_top(lv_obj_t *widget, const struct status_state *state) {
 
 static void draw_bottom(lv_obj_t *widget, const struct status_state *state) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 1);
+    if (canvas == NULL) {
+        return;
+    }
 
-    // Fill background
+    lv_draw_rect_dsc_t rect_white_dsc;
+    init_rect_dsc(&rect_white_dsc, LVGL_FOREGROUND);
+
     lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
 
     uint8_t layer = state->layer_index < LAYER_MAP_COUNT ? state->layer_index : 0;
     uint8_t side = show_right_map ? 1 : 0;
+    const lv_image_dsc_t *img = layer_imgs[layer][side];
 
-    // LVGL 9 canvas layer drawing API
-    lv_layer_t draw_layer;
-    lv_canvas_init_layer(canvas, &draw_layer);
+    if (img != NULL && img->data != NULL) {
+        const uint8_t *bits = img->data + 8;
+        uint32_t stride = img->header.stride;
 
-    lv_draw_image_dsc_t img_dsc;
-    lv_draw_image_dsc_init(&img_dsc);
-    img_dsc.src = layer_imgs[layer][side];
-
-    if (img_dsc.src != NULL) {
-        lv_area_t coords = {
-            .x1 = 1,
-            .y1 = 0,
-            .x2 = 1 + LAYER_MAP_W - 1,
-            .y2 = 0 + LAYER_MAP_H - 1,
-        };
-
-        lv_draw_image(&draw_layer, &img_dsc, &coords);
+        for (int y = 0; y < LAYER_MAP_H; y++) {
+            const uint8_t *row = bits + y * stride;
+            for (int x = 0; x < LAYER_MAP_W; x++) {
+                if (row[x >> 3] & (0x80 >> (x & 7))) {
+                    canvas_draw_rect(canvas, x + 1, y, 1, 1, &rect_white_dsc);
+                }
+            }
+        }
     }
 
-    lv_canvas_finish_layer(canvas, &draw_layer);
-
-    // Rotate canvas
     rotate_canvas(canvas);
 }
 
@@ -257,7 +255,7 @@ static struct layer_status_state layer_status_get_state(const zmk_event_t *eh) {
     uint8_t index = zmk_keymap_highest_layer_active();
     return (struct layer_status_state){
         .index = index,
-        .label = zmk_keymap_layer_name(index),
+        .label = zmk_keymap_layer_name(zmk_keymap_layer_index_to_id(index)),
     };
 }
 
@@ -280,7 +278,7 @@ int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
 
     // Child 1: Bottom 68x68 (X = 0..68)
     lv_obj_t *bottom = lv_canvas_create(widget->obj);
-    lv_obj_align(bottom, LV_ALIGN_TOP_LEFT, 0, 0);
+    lv_obj_align(bottom, LV_ALIGN_TOP_LEFT, 24, 0);
     lv_canvas_set_buffer(bottom, widget->cbuf3, CANVAS_SIZE, CANVAS_SIZE, CANVAS_COLOR_FORMAT);
 
     sys_slist_append(&widgets, &widget->node);
